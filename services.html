@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — NEXUS®</title>
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="services.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hd">
+  <a class="hd-logo" href="index.html">NEXUS®</a>
+  <nav class="hd-nav">
+    <a href="work.html">Work</a>
+    <a href="services.html" class="on" aria-current="page">Services</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="hd-btn" href="contact.html">START A PROJECT</a>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section class="sv-top">
+    <div class="rv">
+      <h1>About NEXUS</h1>
+      <p>NEXUS is a design studio for digital work, brands and products. We bring clear ideas to life through design, code and 3D. Our team works with people who want to build distinct things with a strong point of view. We shape each project from first brief to final launch, joining plans, visuals and care for detail. The result is a lasting system that helps brands connect with people and grow with purpose.</p>
+    </div>
+    <div class="rv">
+      <h2>Our services</h2>
+      <p>Digital design /<br>Brand identity /<br>Development /<br>3D visuals /<br>Strategy and<br>art direction /<br>one focused studio.</p>
+    </div>
+    <div class="rv">
+      <h2>How we work</h2>
+      <p>From strategy to launch, we unite design, technology and craft to make clear, useful experiences that move brands and people forward.</p>
+    </div>
+  </section>
+
+  <!-- SERVICE CARDS: sketch by default, rendered object on hover -->
+  <section class="sv-cards rv" aria-label="Services">
+    <article class="sc sc-1" tabindex="0">
+      <div class="art">
+        <img class="sk" src="images/services/digital-sketch.webp" alt="" draggable="false">
+        <img class="on" src="images/services/digital.webp" alt="Phone with the NOVARIS app" draggable="false">
+      </div>
+      <h3>Digital design</h3>
+      <span class="sub">DIGITAL PRODUCTS &amp; EXPERIENCES</span>
+      <ul><li>Websites And Digital Platforms</li><li>UX/UI And Product Strategy</li><li>Prototypes And Design Systems</li><li>Built Around Real User Needs</li></ul>
+    </article>
+    <article class="sc sc-2" tabindex="0">
+      <div class="art">
+        <img class="sk" src="images/services/brand-sketch.webp" alt="" draggable="false">
+        <img class="on" src="images/services/brand.webp" alt="Black sports car with a brand mark" draggable="false">
+      </div>
+      <h3>Brand identity</h3>
+      <span class="sub">STRATEGY, VISUAL SYSTEMS &amp; BRAND APPLICATIONS</span>
+    </article>
+    <article class="sc sc-3" tabindex="0">
+      <div class="art">
+        <img class="sk" src="images/services/dev-sketch.webp" alt="" draggable="false">
+        <img class="on" src="images/services/dev.webp" alt="Chrome cube structure" draggable="false">
+      </div>
+      <h3>Development</h3>
+      <span class="sub">RESPONSIVE WEBSITES &amp; DIGITAL PRODUCT ENGINEERING</span>
+    </article>
+    <article class="sc sc-4" tabindex="0">
+      <div class="art">
+        <img class="sk" src="images/services/3d-sketch.webp" alt="" draggable="false">
+        <img class="on" src="images/services/3d.webp" alt="Chrome ribbon sculpture" draggable="false">
+      </div>
+      <h3>3D</h3>
+      <span class="sub">DIGITAL OBJECTS, MATERIALS &amp; SPATIAL VISUALS</span>
+    </article>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="ft-c1"><b>© NEXUS® 2026</b><span>Kyiv<br>Ukraine</span></div>
+  <div class="ft-c2"><p>Let’s work together.</p><p>Start a conversation<br><a href="mailto:hello@nexus.studio">hello@nexus.studio</a></p><p>New business<br><a href="mailto:projects@nexus.studio">projects@nexus.studio</a></p></div>
+  <div class="ft-c3"><a href="#">Instagram</a><a href="#">Behance</a><a href="mailto:hello@nexus.studio">Email</a></div>
+  <div class="ft-c4"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+</footer>
+<div class="bar">NEXUS® — PRECISION MEETS CREATIVITY</div>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = i * 0.08 + 's'; io.observe(el); });
+
+  /* Touch screens have no hover: activate the card that sits in the middle of the screen */
+  if (matchMedia('(hover: none)').matches) {
+    const cio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('act', e.isIntersecting)),
+      { rootMargin: '-40% 0px -40% 0px' });
+    document.querySelectorAll('.sc').forEach(c => cio.observe(c));
+  }
+})();
+</script>
+</body>
+</html>
