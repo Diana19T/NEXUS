@@ -15,7 +15,7 @@
     btns.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
     let shown = 0;
     cards.forEach(c => {
-      const hit = f === 'all' || c.dataset.cat === f;
+      const hit = f === 'all' || c.dataset.cat.split(' ').includes(f);
       c.classList.toggle('out', !hit);
       if (hit) { shown++; c.classList.add('in'); }
     });
