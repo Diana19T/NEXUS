@@ -6,7 +6,7 @@
       sub: ['Brand identity', 'for a modern fashion label'],
       meta: 'Brand Identity · Fashion · 2024',
       text: 'MONO is a fashion label built on contrast: soft tailoring, sharp silhouettes and a strictly black-and-white palette. We created an identity that feels as considered as the garments themselves — a bold wordmark, a calm editorial grid and a photography direction that lets texture and shape do the talking across campaigns, packaging and the online store.',
-      images: ['images/works/mono.jpg', 'images/work-2.png']
+      images: ['images/works/mono-1.jpg', 'images/works/mono-2.jpg', 'images/works/mono-3.jpg']
     },
     'aether-mobility': {
       title: 'AETHER MOBILITY',
