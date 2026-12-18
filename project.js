@@ -6,21 +6,21 @@
       sub: ['Brand identity', 'for a modern fashion label'],
       meta: 'Brand Identity · Fashion · 2024',
       text: 'MONO is a fashion label built on contrast: soft tailoring, sharp silhouettes and a strictly black-and-white palette. We created an identity that feels as considered as the garments themselves — a bold wordmark, a calm editorial grid and a photography direction that lets texture and shape do the talking across campaigns, packaging and the online store.',
-      images: ['images/works/mono.jpg', 'images/what-we-do-1.png', 'images/work-2.png']
+      images: ['images/works/mono.jpg', 'images/work-2.png']
     },
     'aether-mobility': {
       title: 'AETHER MOBILITY',
       sub: ['Identity and digital platform', 'for advanced transport'],
       meta: 'Brand Identity · Automotive · 2024',
       text: 'Aether Mobility develops advanced transport systems for cities that move faster than ever. We shaped a brand that speaks of motion and precision: a fluid monogram drawn from a single line, a restrained colour system and a digital platform that presents complex engineering with clarity, from first impression to technical detail.',
-      images: ['images/works/aether-mobility.jpg', 'images/what-we-do-2.png', 'images/work-1.png']
+      images: ['images/works/aether-mobility.jpg|contain', 'images/work-1.png']
     },
     'vexel': {
       title: 'VEXEL',
       sub: ['Digital product', 'for a data platform'],
       meta: 'Digital Product · Platform · 2023',
       text: 'Vexel turns large data sets into decisions teams can act on. We designed the product from the ground up — research, information architecture, interface and design system — creating a calm, modular workspace where light, depth and colour guide attention, so every screen feels fast, focused and easy to trust.',
-      images: ['images/works/vexel.jpg', 'images/what-we-do-3.png']
+      images: ['images/works/vexel.jpg']
     },
     'void': {
       title: 'VOID',
@@ -54,9 +54,13 @@
 
   /* main photo + thumbnails (click to switch, cross-fade) */
   const ph = $('pph'), th = $('pth');
-  ph.innerHTML = p.images.map((src, i) =>
-    `<img src="${src}" alt="${p.title} — image ${i + 1}"${i ? '' : ' class="on"'} draggable="false">`).join('');
-  th.innerHTML = p.images.map((src, i) =>
+  /* an image marked "|contain" (e.g. a centred logo) is shown whole, over a blurred copy of itself */
+  const imgs = p.images.map(s => { const [src, fit] = s.split('|'); return { src, fit }; });
+  ph.innerHTML = imgs.map(({ src, fit }, i) =>
+    `<div class="sl${i ? '' : ' on'}${fit === 'contain' ? ' fit' : ''}">` +
+    (fit === 'contain' ? `<img class="bg" src="${src}" alt="" draggable="false">` : '') +
+    `<img src="${src}" alt="${p.title} — image ${i + 1}" draggable="false"></div>`).join('');
+  th.innerHTML = imgs.map(({ src }, i) =>
     `<button type="button" role="tab" aria-selected="${!i}" aria-label="Show image ${i + 1}"${i ? '' : ' class="on"'}><img src="${src}" alt="" draggable="false"></button>`).join('');
   const big = [...ph.children], small = [...th.children];
   const show = n => {
