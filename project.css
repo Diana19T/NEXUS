@@ -1,0 +1,71 @@
+/* Project page — split screen: description panel (left) + full-height photo (right). 1rem = 10 design px */
+@font-face{font-family:'Inter';src:url('fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--bg:#EFEEEA;--ink:#0A0A0A;--mute:#8A8A86;--ease:cubic-bezier(.16,.84,.3,1)}
+html{font-size:calc(100vw/144)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1.4rem/1.45 'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}i,em{font-style:normal}
+button{font:inherit;background:none;border:0;cursor:pointer}
+
+.pr{display:grid;grid-template-columns:80.6rem 1fr;height:100vh;height:100svh;min-height:64rem}
+
+/* panel */
+.pr-panel{position:relative;background:var(--bg);display:flex;flex-direction:column;padding:0 13.4rem 3.8rem 5.6rem}
+.pr-top{display:flex;align-items:center;gap:3.6rem;height:10.4rem;position:relative}
+.pr-logo{font-size:1.5rem;font-weight:500;letter-spacing:-.02em}
+.pr-cta{background:#fff;font-size:1rem;font-weight:500;letter-spacing:.08em;padding:1rem 1.4rem;transition:background .4s,color .4s}
+.pr-cta:hover{background:var(--ink);color:#fff}
+
+.pr-body{margin-top:2.4rem;max-width:44rem}
+.pr-t{font-size:3rem;line-height:3.6rem;font-weight:400;letter-spacing:-.02em}
+.pr-t em{display:block;color:var(--mute)}
+.pr-t em span{display:block}
+.pr-meta{margin-top:2.4rem;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pr-d{margin-top:4.6rem;font-size:1.35rem;line-height:2.05rem;color:#2a2a2a;letter-spacing:-.005em}
+.pr-next{display:inline-flex;align-items:center;gap:1rem;margin-top:3.2rem;font-size:.95rem;font-weight:500;letter-spacing:.14em;color:var(--ink)}
+.pr-next i{font-size:.9rem;transition:transform .5s var(--ease)}
+.pr-next span{border-bottom:1px solid transparent;padding-bottom:.2rem;transition:border-color .4s}
+.pr-next:hover i{transform:translateX(.4rem)}
+.pr-next:hover span{border-color:currentColor}
+
+.pr-nav{margin-top:auto;display:flex;flex-wrap:wrap;gap:1rem 2.6rem;font-size:.95rem;font-weight:500;letter-spacing:.12em;color:#555}
+.pr-nav a{transition:color .3s}
+.pr-nav a:hover,.pr-nav a[aria-current]{color:var(--ink)}
+.pr-nav a[aria-current]{border-bottom:1px solid var(--ink);padding-bottom:.2rem}
+
+/* thumbnails column on the panel's inner edge */
+.pr-th{position:absolute;top:2rem;right:1.6rem;display:flex;flex-direction:column;gap:1.8rem}
+.pr-th button{display:block;width:10rem;height:12rem;overflow:hidden;opacity:.5;transition:opacity .4s}
+.pr-th button:hover,.pr-th button.on{opacity:1}
+.pr-th button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pr-th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.pr-th button:hover img{transform:scale(1.06)}
+
+/* photo */
+.pr-ph{position:relative;overflow:hidden;background:#1c1c1c}
+.pr-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+.pr-ph img.on{opacity:1;transform:none}
+
+/* entrance */
+.pr-body,.pr-nav,.pr-th{opacity:0;transform:translateY(1.6rem);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.ready .pr-body,.ready .pr-nav,.ready .pr-th{opacity:1;transform:none}
+.ready .pr-th{transition-delay:.1s}.ready .pr-nav{transition-delay:.2s}
+
+/* phone */
+@media (max-width:760px){
+  .pr{display:flex;flex-direction:column;height:auto;min-height:0}
+  .pr-panel{display:contents}
+  .pr-top{order:0;height:5.6rem;padding:0 2rem;gap:0;z-index:60;background:var(--bg)}
+  .pr-cta{display:none}
+  .pr-ph{order:1;height:62vh;height:62svh;margin:0 1rem}
+  .pr-th{order:2;position:static;flex-direction:row;gap:.8rem;padding:1rem 1rem 0;overflow-x:auto;scrollbar-width:none}
+  .pr-th::-webkit-scrollbar{display:none}
+  .pr-th button{flex:none;width:7.2rem;height:8.4rem}
+  .pr-body{order:3;margin:0;padding:4.8rem 2rem 0;max-width:none}
+  .pr-t{font-size:2.8rem;line-height:3.3rem}
+  .pr-meta{font-size:1.05rem}
+  .pr-d{margin-top:3.2rem;font-size:1.45rem;line-height:2.15rem}
+  .pr-next{margin-top:3.2rem;font-size:1.05rem}
+  .pr-nav{order:4;margin:7.2rem 2rem 0;padding:2rem 0 3.2rem;border-top:1px solid rgba(10,10,10,.12);gap:1.2rem 2.4rem;font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){.pr-body,.pr-nav,.pr-th,.pr-ph img{transition:none}}
