@@ -132,3 +132,4 @@ section{position:relative;width:100%}
 .bar{position:absolute;top:66.8rem;left:0;right:0;border-top:1px solid var(--line);padding:1.4rem 1.8rem;font-size:1rem;color:var(--mute);letter-spacing:.04em}
 
 @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.track{animation:none}}
+.nav a{transition:color .3s}.nav-l a:hover{color:var(--ink)}
