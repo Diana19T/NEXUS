@@ -1,0 +1,30 @@
+/* Shared mobile layer (loaded last on every page).
+   Below 760px the design canvas becomes 390px wide: 1rem = 10 phone px, capped so tablets don't blow up. */
+.mnav-btn,.mnav{display:none}
+
+@media (max-width:760px){
+  html{font-size:clamp(8px,calc(100vw/39),11px)}
+  body{-webkit-tap-highlight-color:transparent}
+
+  /* menu button (injected into the header by menu.js) */
+  .mnav-btn{display:block;position:absolute;right:2rem;top:50%;transform:translateY(-50%);z-index:60;font:500 1.4rem/1 'Inter',sans-serif;letter-spacing:-.01em;color:var(--ink);background:none;border:0;padding:1rem 0 1rem 1.6rem;cursor:pointer}
+  .mnav-btn span{display:block}
+  .mnav-c{display:none!important}
+  .mnav-open .mnav-o{display:none!important}
+  .mnav-open .mnav-c{display:block!important}
+
+  /* full-screen panel */
+  .mnav{display:flex;flex-direction:column;justify-content:space-between;position:fixed;inset:0;z-index:50;background:var(--bg,#F4F4F1);padding:11rem 2rem 3.2rem;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
+  .mnav-open .mnav{opacity:1;visibility:visible;transition:opacity .45s var(--ease)}
+  .mnav-open,.mnav-open body{overflow:hidden}
+  .mnav-l{display:flex;flex-direction:column;border-top:1px solid rgba(10,10,10,.12)}
+  .mnav-l a{display:flex;align-items:baseline;gap:1.6rem;padding:1.6rem 0;border-bottom:1px solid rgba(10,10,10,.12);font-size:4rem;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--ink);transform:translateY(1.6rem);opacity:0;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+  .mnav-l a i{font-size:1.1rem;font-weight:400;letter-spacing:0;color:#858585;width:2rem}
+  .mnav-l a[aria-current]{color:#858585}
+  .mnav-open .mnav-l a{transform:none;opacity:1}
+  .mnav-open .mnav-l a:nth-child(2){transition-delay:.05s}
+  .mnav-open .mnav-l a:nth-child(3){transition-delay:.1s}
+  .mnav-open .mnav-l a:nth-child(4){transition-delay:.15s}
+  .mnav-f{display:flex;justify-content:space-between;align-items:flex-end;font-size:1.3rem;line-height:1.9rem;color:var(--ink)}
+  .mnav-cta{background:#353535;color:#fff;font-size:1.1rem;font-weight:500;letter-spacing:.02em;padding:1.3rem 1.6rem}
+}
