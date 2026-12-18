@@ -37,40 +37,51 @@
     </div>
   </section>
 
-  <!-- SERVICE CARDS: sketch by default, rendered object on hover -->
-  <section class="sv-cards rv" aria-label="Services">
-    <article class="sc sc-1" tabindex="0">
+  <!-- SERVICE CARDS: inactive = light card + sketch; active (hover) = dark card + rendered object, text rises and the list appears -->
+  <section class="sv-cards rv" id="cards" aria-label="Services">
+    <article class="sc sc-1 act" tabindex="0">
       <div class="art">
         <img class="sk" src="images/services/digital-sketch.webp" alt="" draggable="false">
         <img class="on" src="images/services/digital.webp" alt="Phone with the NOVARIS app" draggable="false">
       </div>
-      <h3>Digital design</h3>
-      <span class="sub">DIGITAL PRODUCTS &amp; EXPERIENCES</span>
-      <ul><li>Websites And Digital Platforms</li><li>UX/UI And Product Strategy</li><li>Prototypes And Design Systems</li><li>Built Around Real User Needs</li></ul>
+      <div class="txt">
+        <h3>Digital design</h3>
+        <span class="sub">DIGITAL PRODUCTS &amp; EXPERIENCES</span>
+        <ul><li>Websites And Digital Platforms</li><li>UX/UI And Product Strategy</li><li>Prototypes And Design Systems</li><li>Built Around Real User Needs</li></ul>
+      </div>
     </article>
     <article class="sc sc-2" tabindex="0">
       <div class="art">
         <img class="sk" src="images/services/brand-sketch.webp" alt="" draggable="false">
         <img class="on" src="images/services/brand.webp" alt="Black sports car with a brand mark" draggable="false">
       </div>
-      <h3>Brand identity</h3>
-      <span class="sub">STRATEGY, VISUAL SYSTEMS &amp; BRAND APPLICATIONS</span>
+      <div class="txt">
+        <h3>Brand identity</h3>
+        <span class="sub">STRATEGY, VISUAL SYSTEMS &amp; BRAND APPLICATIONS</span>
+        <ul><li>Brand Strategy And Positioning</li><li>Logo And Visual Identity Systems</li><li>Typography, Colour And Guidelines</li><li>Packaging And Brand Applications</li></ul>
+      </div>
     </article>
     <article class="sc sc-3" tabindex="0">
       <div class="art">
         <img class="sk" src="images/services/dev-sketch.webp" alt="" draggable="false">
         <img class="on" src="images/services/dev.webp" alt="Chrome cube structure" draggable="false">
       </div>
-      <h3>Development</h3>
-      <span class="sub">RESPONSIVE WEBSITES &amp; DIGITAL PRODUCT ENGINEERING</span>
+      <div class="txt">
+        <h3>Development</h3>
+        <span class="sub">RESPONSIVE WEBSITES &amp; DIGITAL PRODUCT ENGINEERING</span>
+        <ul><li>Responsive Websites And Web Apps</li><li>Front-End And CMS Development</li><li>Performance And Accessibility</li><li>Launch, Support And Iteration</li></ul>
+      </div>
     </article>
     <article class="sc sc-4" tabindex="0">
       <div class="art">
         <img class="sk" src="images/services/3d-sketch.webp" alt="" draggable="false">
         <img class="on" src="images/services/3d.webp" alt="Chrome ribbon sculpture" draggable="false">
       </div>
-      <h3>3D</h3>
-      <span class="sub">DIGITAL OBJECTS, MATERIALS &amp; SPATIAL VISUALS</span>
+      <div class="txt">
+        <h3>3D</h3>
+        <span class="sub">DIGITAL OBJECTS, MATERIALS &amp; SPATIAL VISUALS</span>
+        <ul><li>Product And Object Rendering</li><li>Materials, Lighting And Texture</li><li>Motion And Spatial Visuals</li><li>3D Assets For Web And Campaigns</li></ul>
+      </div>
     </article>
   </section>
 </main>
@@ -91,11 +102,17 @@
   }), { threshold: 0.1 });
   document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = i * 0.08 + 's'; io.observe(el); });
 
+  /* One active card at a time: the first one by default, the hovered/focused one while the pointer is over the block */
+  const cards = [...document.querySelectorAll('.sc')], box = document.getElementById('cards');
+  const activate = c => cards.forEach(x => x.classList.toggle('act', x === c));
+  cards.forEach(c => { c.addEventListener('mouseenter', () => activate(c)); c.addEventListener('focus', () => activate(c)); });
+  box.addEventListener('mouseleave', () => activate(cards[0]));
+
   /* Touch screens have no hover: activate the card that sits in the middle of the screen */
   if (matchMedia('(hover: none)').matches) {
-    const cio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('act', e.isIntersecting)),
-      { rootMargin: '-40% 0px -40% 0px' });
-    document.querySelectorAll('.sc').forEach(c => cio.observe(c));
+    const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(e.target); }),
+      { rootMargin: '-45% 0px -45% 0px' });
+    cards.forEach(c => cio.observe(c));
   }
 })();
 </script>
