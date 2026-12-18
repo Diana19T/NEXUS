@@ -27,7 +27,7 @@
       sub: ['Art direction', 'for a technology launch'],
       meta: 'Art Direction · Technology · 2025',
       text: 'VOID is a launch campaign for wearable technology that blurs the line between the physical and the digital. We led the art direction across film, stills and digital touchpoints — a dark, minimal world where light reveals form, giving the product a confident, human presence in every frame.',
-      images: ['images/work-3.png']
+      images: ['images/works/void-1.jpg', 'images/works/void-2.jpg', 'images/works/void-3.jpg']
     }
   };
   const ORDER = Object.keys(PROJECTS);
