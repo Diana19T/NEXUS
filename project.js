@@ -20,7 +20,7 @@
       sub: ['Digital product', 'for a data platform'],
       meta: 'Digital Product · Platform · 2023',
       text: 'Vexel turns large data sets into decisions teams can act on. We designed the product from the ground up — research, information architecture, interface and design system — creating a calm, modular workspace where light, depth and colour guide attention, so every screen feels fast, focused and easy to trust.',
-      images: ['images/works/vexel.jpg']
+      images: ['images/works/vexel-1.jpg', 'images/works/vexel-2.jpg', 'images/works/vexel-3.jpg']
     },
     'void': {
       title: 'VOID',
