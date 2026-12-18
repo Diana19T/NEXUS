@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — NEXUS®</title>
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="about.css">
+</head>
+<body class="ab">
+
+<!-- HEADER -->
+<header class="hd">
+  <a class="hd-logo" href="index.html">NEXUS®</a>
+  <nav class="hd-nav">
+    <a href="work.html">Work</a>
+    <a href="index.html#services">Services</a>
+    <a href="about.html" class="on" aria-current="page">About</a>
+  </nav>
+  <a class="hd-btn" href="index.html#contact">START A PROJECT</a>
+</header>
+
+<main>
+  <!-- HERO IMAGE -->
+  <div class="ab-hero"><img src="images/about/hero.jpg" alt="Portrait in profile" draggable="false"></div>
+
+  <!-- INTRO -->
+  <section class="ab-intro">
+    <h1 class="ab-t rv">Tracing Light Through<br>Fleeting Moments</h1>
+    <div class="ab-info rv">
+      <dl>
+        <dt>Industry</dt><dd>Photography &amp; Visual Culture</dd>
+        <dt>Location</dt><dd>Berlin, Germany</dd>
+      </dl>
+      <dl>
+        <dt>Services</dt>
+        <dd>Creative Photography<br>Analog Film Processing<br>Light &amp; Composition Design<br>Visual Narrative Development</dd>
+      </dl>
+    </div>
+    <div class="ab-desc rv">
+      <span class="lbl">Description</span>
+      <p>This photographic series captures the subtle interplay between motion and stillness, exploring how light shapes perception through ephemeral scenes. Shot entirely on analog film, the work distills transient gestures and everyday details into poetic compositions that evoke both intimacy and distance.</p>
+      <p>Through an intuitive process, the photographer uses blurred focus, shifting exposures, and organic framing to express a visual language rooted in sensitivity and emotion. Each frame serves as a quiet study of presence—where memory, time, and gaze converge.</p>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="ab-photos">
+    <div class="rv"><img src="images/about/light-1.jpg" alt="Blurred red and white lights" draggable="false"></div>
+    <div class="rv"><img src="images/about/light-2.jpg" alt="Soft light trail" draggable="false"></div>
+  </section>
+
+  <!-- POSTS -->
+  <section class="ab-posts">
+    <div class="ps-head rv"><h2>OUR MOST POPULAR POSTS POST</h2><a class="ps-btn" href="#">В Команду</a></div>
+    <div class="ps-list">
+      <a class="ps rv" href="#"><div class="ps-i"><img src="images/about/post-1.jpg" alt="" draggable="false"></div><time datetime="2025-01-06">JANUARY 06, 2025</time><b>Isaac Turner — Accessibility in design engineering</b></a>
+      <a class="ps rv" href="#"><div class="ps-i"><img src="images/about/post-2.jpg" alt="" draggable="false"></div><time datetime="2025-01-05">JANUARY 05, 2025</time><b>Isaac Turner — Optimizing UI/UX for performance</b></a>
+      <a class="ps rv" href="#"><div class="ps-i"><img src="images/about/post-3.jpg" alt="" draggable="false"></div><time datetime="2025-01-03">JANUARY 03, 2025</time><b>Emma Carter — The art of balancing beauty and function</b></a>
+      <a class="ps rv" href="#"><div class="ps-i"><img src="images/about/post-4.jpg" alt="" draggable="false"></div><time datetime="2025-01-02">JANUARY 02, 2025</time><b>David Lee — Crafting user experiences with precision</b></a>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="ab-aw">
+    <h2 class="aw-l">Awards</h2>
+    <ul class="aw-list">
+      <li class="rv"><b>Aether Mobility</b><span>Site of the Day</span><i>CSS DESIGN AWARDS</i></li>
+      <li class="rv"><b>Aether Mobility</b><span>Featured in Behance</span><i>BEHANCE</i></li>
+      <li class="rv"><b>Mono</b><span>Site of the Day</span><i>CSS DESIGN AWARDS</i></li>
+      <li class="rv"><b>Vexel</b><span>Site of the Day</span><i>CSS DESIGN AWARDS</i></li>
+      <li class="rv"><b>Vexel</b><span>Featured in UI/UX</span><i>BEHANCE</i></li>
+      <li class="rv"><b>Void</b><span>Site of the Day</span><i>CSS DESIGN AWARDS</i></li>
+      <li class="rv"><b>Form</b><span>Featured in UI/UX</span><i>BEHANCE</i></li>
+      <li class="rv"><b>Velora</b><span>Featured in UI/UX</span><i>BEHANCE</i></li>
+      <li class="rv"><b>Orbital</b><span>Honorable Mention</span><i>AWWWARDS</i></li>
+      <li class="rv"><b>Logotypes 2026</b><span>Featured in Logo</span><i>BEHANCE</i></li>
+    </ul>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="ft-c1"><b>© NEXUS® 2026</b><span>Kyiv<br>Ukraine</span></div>
+  <div class="ft-c2"><p>Let’s work together.</p><p>Start a conversation<br><a href="mailto:hello@nexus.studio">hello@nexus.studio</a></p><p>New business<br><a href="mailto:projects@nexus.studio">projects@nexus.studio</a></p></div>
+  <div class="ft-c3"><a href="#">Instagram</a><a href="#">Behance</a><a href="mailto:hello@nexus.studio">Email</a></div>
+  <div class="ft-c4"><a href="work.html">Work</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></div>
+</footer>
+<div class="bar">NEXUS® — PRECISION MEETS CREATIVITY</div>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
