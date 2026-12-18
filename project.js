@@ -13,7 +13,7 @@
       sub: ['Identity and digital platform', 'for advanced transport'],
       meta: 'Brand Identity · Automotive · 2024',
       text: 'Aether Mobility develops advanced transport systems for cities that move faster than ever. We shaped a brand that speaks of motion and precision: a fluid monogram drawn from a single line, a restrained colour system and a digital platform that presents complex engineering with clarity, from first impression to technical detail.',
-      images: ['images/works/aether-mobility.jpg|contain', 'images/work-1.png']
+      images: ['images/works/aether-1.jpg', 'images/works/aether-2.jpg', 'images/works/aether-3.jpg']
     },
     'vexel': {
       title: 'VEXEL',
