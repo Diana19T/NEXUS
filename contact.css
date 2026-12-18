@@ -1,0 +1,48 @@
+/* Contact page — builds on work.css (fonts, header, footer, reveal). 1rem = 10 design px */
+.ct{display:grid;grid-template-columns:51.2rem 42.8rem;justify-content:start;padding:17.4rem 0 14.2rem 25rem;min-height:81.1rem}
+
+/* left column */
+.ct-l{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:.4rem}
+.ct-t{font-size:3.3rem;line-height:3.6rem;font-weight:500;letter-spacing:-.025em}
+.ct-p{margin-top:2rem;font-size:1.5rem;line-height:1.9rem;letter-spacing:-.01em;color:#1a1a1a}
+.ct-alt{display:flex;flex-direction:column;align-items:flex-start}
+.ct-alt span{font-size:1.2rem;color:#4b5878}
+.ct-alt a{font-size:1.75rem;line-height:2.4rem;letter-spacing:-.01em}
+.ct-alt .ul{border-bottom:1px solid var(--ink);padding-bottom:.2rem;transition:opacity .3s}
+.ct-alt a:hover{opacity:.6}
+
+/* form */
+.fm{display:flex;flex-direction:column}
+.fd{display:block;border-bottom:1px solid var(--ink);margin-bottom:3.2rem}
+.fd span{display:block;font-size:1.45rem;font-weight:500;letter-spacing:-.01em}
+.fd input,.fd textarea{display:block;width:100%;border:0;background:none;outline:0;font:400 1.5rem/2rem 'Inter',sans-serif;color:var(--ink);padding:.3rem 0 .3rem}
+.fd textarea{resize:none;height:4.2rem}
+.fd:focus-within{border-color:#000;box-shadow:0 1px 0 #000}
+.fd.err{border-color:#c0392b}.fd.err span{color:#c0392b}
+.fd-ta{margin-bottom:2.6rem}
+
+.ch{border:0;margin-bottom:2.4rem}
+.ch legend{font-size:1.45rem;font-weight:500;letter-spacing:-.01em;margin-bottom:.8rem}
+.ch-row{display:grid;gap:.7rem}
+.s4{grid-template-columns:9.9rem 10.9rem 11.5rem 1fr}
+.b4{grid-template-columns:repeat(4,1fr)}
+.ch label{position:relative;cursor:pointer}
+.ch input{position:absolute;opacity:0;pointer-events:none}
+.ch label span{display:grid;place-items:center;height:3.3rem;background:#DEDEDB;font-size:1.3rem;letter-spacing:-.01em;transition:background .3s,color .3s;user-select:none}
+.ch label:hover span{background:#d2d2cf}
+.ch input:checked+span{background:var(--dark);color:#fff}
+.ch input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+
+.fm-note{font-size:1.25rem;letter-spacing:-.01em}
+.fm-note a{border-bottom:1px solid var(--ink)}
+.fm-btn{align-self:flex-start;margin-top:2rem;background:#111;color:#fff;height:4rem;padding:0 2rem;font-size:1.7rem;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:1.2rem;transition:opacity .3s}
+.fm-btn i{transition:transform .4s var(--ease)}
+.fm-btn:hover{opacity:.85}.fm-btn:hover i{transform:translateX(.4rem)}
+.fm-msg{margin-top:1.2rem;font-size:1.3rem;color:#4b5878;min-height:1.8rem;margin-bottom:-3rem}
+
+@media (max-width:760px){
+  .ct{grid-template-columns:1fr;padding:6rem 1.8rem 8rem;row-gap:5rem;min-height:0}
+  .ct-l{gap:4rem}
+  .ct-t{font-size:3rem;line-height:3.3rem}
+  .s4,.b4{grid-template-columns:1fr 1fr}
+}
