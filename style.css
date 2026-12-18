@@ -133,3 +133,89 @@ section{position:relative;width:100%}
 
 @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.track{animation:none}}
 .nav a{transition:color .3s}.nav-l a:hover{color:var(--ink)}
+
+/* ===== phone (rem = 10 phone px, see mobile.css) ===== */
+@media (max-width:760px){
+  /* hero */
+  .home .hero{height:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;padding:0 2rem}
+  .home .nav{grid-column:1/-1;position:relative;height:5.6rem;margin:0 -2rem;z-index:60}
+  .home .nav-l,.home .nav-r,.home .clock{display:none}
+  .home .nav-c{left:2rem;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:500}
+  .home .hero-ph{position:relative;left:auto;top:auto;grid-column:1/-1;width:100%;height:auto;aspect-ratio:323/191;margin-top:4rem}
+  .home .hero-t{position:static;grid-column:1/-1;margin-top:3.6rem;font-size:6.4rem;letter-spacing:-.05em}
+  .home .meta{position:static;width:auto;font-size:1.25rem;line-height:1.7rem}
+  .home .m1,.home .m2{margin-top:3.2rem}
+  .home .m3,.home .m4{grid-column:1/-1;margin-top:2.4rem;font-size:1.4rem;line-height:2rem;font-weight:400}
+  .home .m4{margin-top:1.6rem}
+  .home .hero-foot{position:static;grid-column:1/-1;margin:5.6rem 0 2rem;align-items:flex-end}
+  .home .hero-foot span{font-size:1.4rem;line-height:1.6rem}
+  .home .btn{top:0;width:auto;padding:0 2rem;height:4.4rem;font-size:1.1rem}
+
+  /* intro statement */
+  .home .intro-st{padding:18vh 2rem 0}
+  .home .intro-h{font-size:5.2rem}
+  .home .intro-d{top:auto;bottom:14vh;right:2rem;width:24rem;font-size:1.2rem;line-height:1.7rem}
+
+  /* what we do */
+  .home .services{height:auto;padding:9.6rem 2rem 4rem}
+  .home .sv-head{position:static;height:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;row-gap:1.6rem}
+  .home .sv-head h3{position:static;width:100%;font-size:4.2rem}
+  .home .sv-c,.home .sv-head .ul{position:static;font-size:1.3rem}
+  .home .sv-p{position:static;width:auto;margin-top:3.2rem;font-size:2.2rem;line-height:2.7rem}
+  .home .sv-meta{position:static;height:auto;display:flex;justify-content:space-between;margin-top:4.8rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line);font-size:1.2rem}
+  .home .sv-meta>*{position:static}
+  .home .sv-meta span{display:none}
+  .home .sv-list{position:static;margin-top:2.4rem}
+  .home .svc{grid-template-columns:1fr;height:auto;margin-bottom:4.8rem}
+  .home .svc-m{order:-1}
+  .home .svc-m .ph{height:auto;aspect-ratio:4/3}
+  .home .svc-t{align-self:auto;padding:1.6rem 0 0;font-size:1.5rem;line-height:1.9rem;letter-spacing:-.03em}
+  .home .svc-t span{margin-top:.4rem}
+  .home .svc-t em{margin-top:.4rem}
+  .home .svc-word{font-size:6.4rem}
+  .home .ar{opacity:1;transform:none}
+  .home .svc:hover .svc-t{transform:none}
+
+  /* selected work: plain list instead of the pinned desktop stage (script.js skips it on phones) */
+  .home .work{padding:8rem 2rem 4rem}
+  .home .works-t{position:static;font-size:6.4rem}
+  .home .filters{position:static;height:auto;margin-top:2.8rem;display:grid;grid-template-columns:7rem 1fr;row-gap:1.6rem;font-size:1.3rem;line-height:1.8rem}
+  .home .filters>*{position:static}
+  .home .fl1,.home .fl2{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+  .home .pin{height:auto!important;margin-top:4rem}
+  .home .stage{position:static;height:auto;overflow:visible;display:flex;flex-direction:column;gap:4.8rem}
+  .home .wk{display:flex;flex-direction:column}
+  .home .wk-i{position:relative;order:-1;width:100%;height:auto;aspect-ratio:1037/642;transform:none}
+  .home .wk-i em{display:none}
+  .home .wk-t{position:static;width:auto;transform:none;display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:1.6rem}
+  .home .wk-t b{font-size:1.7rem}
+  .home .wk-t span{font-size:1.3rem}
+  .home .pill{grid-column:2;grid-row:1/3;margin:0;width:6.4rem;height:3.2rem;font-size:1.2rem}
+
+  /* we are nexus */
+  .home .about{height:auto;padding:8rem 0 0}
+  .home .ab-t{position:static;margin:0 2rem;font-size:5.2rem;line-height:5.2rem}
+  .home .ab-p{position:static;width:auto;margin:2.8rem 2rem 0;font-size:1.45rem;line-height:2.1rem}
+  .home .tags{position:static;margin:2rem 2rem 0}
+  .home .tags span{font-size:1.1rem;padding:.5rem 1.2rem}
+  .home .stats{position:static;grid-template-columns:1fr;padding:0;margin:5.6rem 2rem 0}
+  .home .stats>div,.home .stats>div:first-child{height:auto;border:0;border-top:1px solid var(--line);padding:2rem 0 2.4rem;display:grid;grid-template-columns:1fr auto}
+  .home .stats h4{font-size:6.4rem}
+  .home .stats span{margin:0;font-size:1.3rem}
+  .home .stats p{grid-column:1/-1;margin-top:1.2rem;font-size:1.3rem}
+  .home .strip{position:static;margin-top:4rem;height:5.6rem}
+  .home .track span{margin:0 2.8rem;font-size:1.3rem}
+
+  /* approach */
+  .home .ap-st{padding:0 2rem}
+  .home .ap-h{font-size:3.4rem;line-height:3.6rem}
+  .home .approach .mk{height:3.6rem}
+  .home .ap-l{margin-top:1.6rem;font-size:1.2rem}
+
+  /* contact + footer */
+  .home .contact{height:auto}
+  .home .ct-t{position:static;padding:8rem 2rem 6.4rem;font-size:5.2rem;line-height:5rem}
+  .home .ft{position:static;height:auto;display:grid;grid-template-columns:1fr 1fr;row-gap:4rem;column-gap:2rem;padding:3.6rem 2rem 6rem;font-size:1.4rem;line-height:2.1rem}
+  .home .ft>div{position:static}
+  .home .bar{position:static;padding:1.8rem 2rem 2.4rem}
+}

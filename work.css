@@ -63,20 +63,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bar{border-top:1px solid var(--line);height:5.05rem;padding:2.2rem 1.9rem 0;font-size:1rem;color:var(--mute);letter-spacing:-.01em}
 
 /* small screens */
+/* phone (rem = 10 phone px, see mobile.css) — shared header/footer for all inner pages + Work page */
 @media (max-width:760px){
-  html{font-size:calc(100vw/60)}
-  .hd-nav{position:static;margin-left:auto;gap:2rem}
-  .hd-nav a,.hd-nav a:nth-child(2){margin:0}
-  .hd-btn{display:none}
-  .top{height:auto;padding:6rem 1.8rem 4rem}
+  .hd{height:5.6rem;padding:0 2rem;z-index:60;background:inherit}
+  .hd-logo{font-size:1.5rem;position:relative;z-index:60}
+  .hd-nav,.hd-btn{display:none}
+
+  .top{height:auto;padding:5.6rem 2rem 4rem}
   .top-t,.top-p{position:static;width:auto}
-  .top-p{margin-top:2rem}
-  .flt{overflow-x:auto;scrollbar-width:none}
-  .flt button{white-space:nowrap;padding:0 1.4rem}
-  .grid{grid-template-columns:1fr;padding:4rem 1.8rem 8rem;row-gap:5rem}
-  .promo{padding:0}
-  .promo-t{font-size:4.6rem;line-height:5.2rem}
-  .promo-a{margin-top:5rem}
-  .ft{grid-template-columns:1fr 1fr;row-gap:3rem;height:auto;padding-bottom:5rem}
+  .top-t{font-size:4.8rem;letter-spacing:-.04em}
+  .top-p{margin-top:2rem;font-size:1.5rem;line-height:2.1rem;max-width:32rem}
+  .flt{overflow-x:auto;scrollbar-width:none;padding:0 2rem;height:3.4rem}
+  .flt::-webkit-scrollbar{display:none}
+  .flt button{white-space:nowrap;padding:0 1.4rem;height:3.4rem;font-size:1.35rem;flex:none}
+  .grid{grid-template-columns:1fr;padding:3.6rem 2rem 8rem;row-gap:5.6rem}
+  .pj-t{margin-top:1.6rem;font-size:2rem;line-height:2.4rem}
+  .pj-m{margin-top:.4rem;font-size:1.4rem;line-height:2rem}
+  .promo{padding:2rem 0 0}
+  .promo-l{font-size:1.2rem}
+  .promo-t{margin-top:2rem;font-size:4.2rem;line-height:4.4rem}
+  .promo-a{margin-top:4rem;font-size:1.4rem;gap:1rem}
+
+  .ft{grid-template-columns:1fr 1fr;row-gap:4rem;column-gap:2rem;height:auto;padding:3.6rem 2rem 6rem;font-size:1.4rem;line-height:2.1rem}
+  .ft p+p{margin-top:1.6rem}
+  .bar{height:auto;padding:1.8rem 2rem 2.4rem;font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}

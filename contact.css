@@ -41,8 +41,16 @@
 .fm-msg{margin-top:1.2rem;font-size:1.3rem;color:#4b5878;min-height:1.8rem;margin-bottom:-3rem}
 
 @media (max-width:760px){
-  .ct{grid-template-columns:1fr;padding:6rem 1.8rem 8rem;row-gap:5rem;min-height:0}
-  .ct-l{gap:4rem}
+  .ct{grid-template-columns:1fr;padding:5.6rem 2rem 9.6rem;row-gap:6.4rem;min-height:0}
+  .ct-l{gap:4.8rem}
   .ct-t{font-size:3rem;line-height:3.3rem}
-  .s4,.b4{grid-template-columns:1fr 1fr}
+  .ct-p{font-size:1.5rem;line-height:2.1rem}
+  .ct-alt a{font-size:1.7rem}
+  .fd{margin-bottom:3.2rem}
+  .fd span,.ch legend{font-size:1.4rem}
+  .fd input,.fd textarea{font-size:1.6rem}
+  .s4,.b4{grid-template-columns:1fr 1fr;gap:.8rem}
+  .ch label span{height:4.4rem;font-size:1.35rem}
+  .fm-note{font-size:1.25rem;line-height:1.8rem}
+  .fm-btn{height:4.8rem;align-self:stretch;justify-content:space-between;padding:0 2rem}
 }

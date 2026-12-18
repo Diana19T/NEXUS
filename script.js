@@ -69,7 +69,14 @@
   /* Exact design px on a 1440 canvas: big 1037x642, small 315x188, gap 26 (constant while animating).
      Scaled only by window width (never by height); the stack starts at the top of the pinned stage. */
   const BW = 1037, BH = 642, SW = 315, SH = 188, GAP = 26;
+  /* Phones get a plain stacked list (see style.css), so the pinned animation is switched off there */
+  const phone = matchMedia('(max-width:760px)');
+  const reset = () => {
+    pin.style.height = '';
+    items.forEach(it => [it.i, it.t].forEach(el => ['width', 'height', 'transform', 'opacity', 'pointerEvents', 'visibility'].forEach(k => (el.style[k] = ''))));
+  };
   const measure = () => {
+    if (phone.matches) { reset(); return; }
     const W = stage.clientWidth, H = stage.clientHeight;
     const k = W / 1440;
     G = { W, H, bw: BW * k, bh: BH * k, sw: SW * k, sh: SH * k, gap: GAP * k, a: 0, R: W - W * 0.0125 };
@@ -107,12 +114,13 @@
 
   let raf = 0;
   const loop = () => {
+    if (phone.matches) { raf = 0; return; }
     cur += (target - cur) * 0.12;
     if (Math.abs(target - cur) < 0.0004) cur = target;
     render();
     raf = cur === target ? 0 : requestAnimationFrame(loop);
   };
-  const onScroll = () => { updateSwaps(); readTarget(); if (!raf) raf = requestAnimationFrame(loop); };
+  const onScroll = () => { updateSwaps(); if (phone.matches) return; readTarget(); if (!raf) raf = requestAnimationFrame(loop); };
 
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { measure(); updateSwaps(); });
